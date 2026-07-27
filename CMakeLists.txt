@@ -33,12 +33,15 @@ target_include_directories(freeled_test PRIVATE
     ${LIBUSB_INCLUDE_DIRS}
 )
 
+target_link_directories(freeled_test PRIVATE ${LIBUSB_LIBRARY_DIRS})
+
 target_link_libraries(freeled_test PRIVATE
     Freetype::Freetype
     SDL2::SDL2
     GLEW::GLEW
     OpenGL::GL
-    ${LIBUSB_LIBRARIES}
+    ${LIBUSB_LINK_LIBRARIES}
+    "-framework OpenGL"
     "-framework Cocoa"
     "-framework IOKit"
     "-framework CoreVideo"
