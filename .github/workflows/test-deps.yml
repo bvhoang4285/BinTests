@@ -8,11 +8,10 @@ jobs:
     env:
       HOMEBREW_NO_REQUIRE_TAP_TRUST: 1
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install dependencies via Homebrew
-        run: brew install freetype sdl2 glew libusb pkg-config
+      - name: Install dependencies
+        run: brew install sdl2 glew
 
       - name: Clone Dear ImGui
         run: git clone --depth 1 --branch v1.90.9 https://github.com/ocornut/imgui.git third_party/imgui
@@ -21,9 +20,18 @@ jobs:
         run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
-        run: cmake --build build --config Release --verbose
+        run: cmake --build build --config Release
 
-      - name: Run test binary
+      - name: Run
         run: |
-          chmod +x build/freeled_test
-          ./build/freeled_test
+          chmod +x build/simple_draw
+          ./build/simple_draw
+
+      - name: Convert to PNG
+        run: sips -s format png screenshot.ppm --out screenshot.png
+
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot
+          path: screenshot.png
